@@ -10,6 +10,7 @@ import tn.esprit.tpautoloc.exception.ResourceNotFoundException;
 import tn.esprit.tpautoloc.repository.IContratRepository;
 import tn.esprit.tpautoloc.repository.IReservationRepository;
 import tn.esprit.tpautoloc.service.IContratService;
+import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
 import tn.esprit.tpautoloc.web.dto.ContratDTO;
 import tn.esprit.tpautoloc.web.mapper.ContratMapper;
 
@@ -58,6 +59,12 @@ public class ContratServiceImpl implements IContratService {
     @Override
     public void deleteById(Long id) {
         contratRepository.delete(getOrThrow(id));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ChiffreAffaireAgenceDTO> chiffreAffaireParAgence() {
+        return contratRepository.chiffreAffaireParAgence();
     }
 
     private void lierReservation(Contrat contrat, ContratDTO dto) {

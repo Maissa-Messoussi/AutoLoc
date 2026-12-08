@@ -86,4 +86,10 @@ public class EmployeController {
         employeService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
+
+    // ===== Partie I : Query Method =====
+    @GetMapping("/agence")
+    public ResponseEntity<List<EmployeDTO>> findByAgenceNom(@RequestParam String nomAgence) {
+        return ResponseEntity.ok(employeService.findByAgenceNom(nomAgence));
+    }
 }

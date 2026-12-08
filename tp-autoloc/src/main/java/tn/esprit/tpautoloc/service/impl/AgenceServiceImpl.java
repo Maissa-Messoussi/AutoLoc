@@ -1,6 +1,7 @@
 package tn.esprit.tpautoloc.service.impl;
 
 import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,6 +49,12 @@ public class AgenceServiceImpl implements IAgenceService {
     @Override
     public void deleteById(Long id) {
         agenceRepository.delete(getOrThrow(id));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<AgenceDTO> findByVille(String ville) {
+        return agenceRepository.findByVille(ville).map(agenceMapper::toDto);
     }
 
     private Agence getOrThrow(Long id) {

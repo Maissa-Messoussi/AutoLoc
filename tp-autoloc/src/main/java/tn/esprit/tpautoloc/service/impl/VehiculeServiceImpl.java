@@ -1,5 +1,6 @@
 package tn.esprit.tpautoloc.service.impl;
 
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,6 +17,7 @@ import tn.esprit.tpautoloc.web.dto.VehiculeDTO;
 import tn.esprit.tpautoloc.web.mapper.VehiculeMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import tn.esprit.tpautoloc.domain.enums.CategorieVehicule;
 import tn.esprit.tpautoloc.domain.enums.StatutVehicule;
 
 @Service
@@ -144,5 +146,13 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Transactional(readOnly = true)
     public Page<VehiculeDTO> findByStatut(StatutVehicule statut, Pageable pageable) {
         return vehiculeRepository.findByStatut(statut, pageable).map(this::toDto);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherVehiculesDisponibles(String ville, CategorieVehicule categorie,
+                                                            LocalDate dateDebut, LocalDate dateFin) {
+        return vehiculeRepository.rechercherVehiculesDisponibles(ville, categorie, dateDebut, dateFin)
+                .stream().map(this::toDto).toList();
     }
 }

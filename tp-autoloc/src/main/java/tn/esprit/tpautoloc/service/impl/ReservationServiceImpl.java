@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.tpautoloc.domain.Client;
@@ -17,6 +18,7 @@ import tn.esprit.tpautoloc.service.IReservationService;
 import tn.esprit.tpautoloc.service.observer.ReservationSubject;
 import tn.esprit.tpautoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
+import tn.esprit.tpautoloc.web.dto.TopClientDTO;
 import tn.esprit.tpautoloc.web.mapper.ReservationMapper;
 
 @Slf4j
@@ -133,6 +135,22 @@ public class ReservationServiceImpl implements IReservationService {
         reservationSubject.notifierAnnulation(annulee);
         return annulee;
     }
+
+    // ===== Atelier 8 =====
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDTO> findByStatut(StatutReservation statut) {
+        return reservationRepository.findByStatut(statut).stream()
+                .map(reservationMapper::toDto).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<TopClientDTO> topClients(Pageable pageable) {
+        return reservationRepository.topClients(pageable);
+    }
+
     private Reservation getOrThrow(Long id) {
         return reservationRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Réservation", id));

@@ -9,4 +9,5 @@ public interface IClientService {
     List<ClientDTO> findAll();
     ClientDTO update(Long id, ClientDTO dto);
     void deleteById(Long id);
+    List<ClientDTO> findByNomContaining(String nom);
 }

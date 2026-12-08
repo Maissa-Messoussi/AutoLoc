@@ -66,4 +66,12 @@ public class AgenceController {
         agenceService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
+
+    // ===== Partie I : Query Method =====
+    @GetMapping("/ville")
+    public ResponseEntity<AgenceDTO> findByVille(@RequestParam String ville) {
+        return agenceService.findByVille(ville)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
 }

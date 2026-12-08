@@ -66,4 +66,10 @@ public class ClientController {
         clientService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
+
+    // ===== Partie I : Query Method =====
+    @GetMapping("/nom")
+    public ResponseEntity<List<ClientDTO>> findByNomContaining(@RequestParam String nom) {
+        return ResponseEntity.ok(clientService.findByNomContaining(nom));
+    }
 }

@@ -12,9 +12,12 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpautoloc.service.IVehiculeService;
 import tn.esprit.tpautoloc.web.dto.VehiculeDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.format.annotation.DateTimeFormat;
+import tn.esprit.tpautoloc.domain.enums.CategorieVehicule;
 import tn.esprit.tpautoloc.domain.enums.StatutVehicule;
 
 @RestController
@@ -121,5 +124,16 @@ public class VehiculeController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "5") int size) {
         return ResponseEntity.ok(vehiculeService.findByStatut(statut, PageRequest.of(page, size)));
+    }
+
+    // ===== Partie II : JPQL =====
+    @GetMapping("/disponibles")
+    public ResponseEntity<List<VehiculeDTO>> rechercherDisponibles(
+            @RequestParam String ville,
+            @RequestParam CategorieVehicule categorie,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return ResponseEntity.ok(
+                vehiculeService.rechercherVehiculesDisponibles(ville, categorie, dateDebut, dateFin));
     }
 }

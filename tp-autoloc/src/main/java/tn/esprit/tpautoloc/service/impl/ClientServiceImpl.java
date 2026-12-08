@@ -50,6 +50,12 @@ public class ClientServiceImpl implements IClientService {
         clientRepository.delete(getOrThrow(id));
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<ClientDTO> findByNomContaining(String nom) {
+        return clientRepository.findByNomContaining(nom).stream().map(clientMapper::toDto).toList();
+    }
+
     private Client getOrThrow(Long id) {
         return clientRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Client", id));

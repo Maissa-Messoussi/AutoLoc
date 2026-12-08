@@ -78,6 +78,12 @@ public class EmployeServiceImpl implements IEmployeService {
         employeRepository.save(employe);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeDTO> findByAgenceNom(String nomAgence) {
+        return employeRepository.findByAgenceNom(nomAgence).stream().map(employeMapper::toDto).toList();
+    }
+
     private void lierAgence(Employe employe, EmployeDTO dto) {
         if (dto.getAgenceId() != null) {
             employe.setAgence(agenceRepository.findById(dto.getAgenceId())
