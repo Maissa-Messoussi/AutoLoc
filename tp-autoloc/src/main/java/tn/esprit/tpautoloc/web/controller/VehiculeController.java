@@ -13,6 +13,9 @@ import tn.esprit.tpautoloc.service.IVehiculeService;
 import tn.esprit.tpautoloc.web.dto.VehiculeDTO;
 
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import tn.esprit.tpautoloc.domain.enums.StatutVehicule;
 
 @RestController
 @RequestMapping("/vehicules")
@@ -105,5 +108,18 @@ public class VehiculeController {
             @Parameter(description = "Identifiant") @PathVariable Long id) {
         vehiculeService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/ville")
+    public ResponseEntity<List<VehiculeDTO>> findByAgenceVille(@RequestParam String ville) {
+        return ResponseEntity.ok(vehiculeService.findByAgenceVille(ville));
+    }
+
+    @GetMapping("/statut")
+    public ResponseEntity<Page<VehiculeDTO>> findByStatut(
+            @RequestParam StatutVehicule statut,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
+        return ResponseEntity.ok(vehiculeService.findByStatut(statut, PageRequest.of(page, size)));
     }
 }

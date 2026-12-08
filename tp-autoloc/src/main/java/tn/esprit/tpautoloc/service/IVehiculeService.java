@@ -2,6 +2,11 @@ package tn.esprit.tpautoloc.service;
 
 import java.util.List;
 import tn.esprit.tpautoloc.web.dto.VehiculeDTO;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import tn.esprit.tpautoloc.domain.enums.StatutVehicule;
+
+
 
 public interface IVehiculeService {
     VehiculeDTO creer(VehiculeDTO dto);
@@ -13,4 +18,6 @@ public interface IVehiculeService {
     void desaffecterVehiculeDeAgence(Long vehiculeId);
     void affecterEquipementAVehicule(Long vehiculeId, Long equipementId);
     void desaffecterEquipementDeVehicule(Long vehiculeId, Long equipementId);
+    List<VehiculeDTO> findByAgenceVille(String ville);
+    Page<VehiculeDTO> findByStatut(StatutVehicule statut, Pageable pageable);
 }
