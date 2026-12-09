@@ -74,4 +74,11 @@ public class AgenceController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    // TEMPORAIRE (Atelier 10) : à supprimer après les tests
+    @GetMapping("/test-exception")
+    public ResponseEntity<Void> testerExceptionAOP() {
+        agenceService.testerExceptionAOP();
+        return ResponseEntity.noContent().build();
+    }
 }

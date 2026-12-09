@@ -57,6 +57,14 @@ public class AgenceServiceImpl implements IAgenceService {
         return agenceRepository.findByVille(ville).map(agenceMapper::toDto);
     }
 
+    // TEMPORAIRE (Atelier 10) : à supprimer après les tests
+    @Override
+    public void testerExceptionAOP() {
+        throw new IllegalStateException(
+                "Exception volontaire pour tester ExceptionHandlingAspect"
+        );
+    }
+
     private Agence getOrThrow(Long id) {
         return agenceRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Agence", id));

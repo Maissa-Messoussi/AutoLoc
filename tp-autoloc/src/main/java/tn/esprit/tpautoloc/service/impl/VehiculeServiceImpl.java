@@ -155,4 +155,16 @@ public class VehiculeServiceImpl implements IVehiculeService {
         return vehiculeRepository.rechercherVehiculesDisponibles(ville, categorie, dateDebut, dateFin)
                 .stream().map(this::toDto).toList();
     }
+
+    // TEMPORAIRE (Atelier 10) : à supprimer après les tests
+    @Override
+    public long testerPerformanceAOP() {
+        long debut = System.nanoTime();
+        long compteur = 0;
+        // Boucle temporaire : charge CPU pendant environ 1,5 seconde
+        while (System.nanoTime() - debut < 1_500_000_000L) {
+            compteur++;
+        }
+        return compteur;
+    }
 }

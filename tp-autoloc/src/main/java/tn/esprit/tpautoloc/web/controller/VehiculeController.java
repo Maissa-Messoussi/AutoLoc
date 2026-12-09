@@ -136,4 +136,13 @@ public class VehiculeController {
         return ResponseEntity.ok(
                 vehiculeService.rechercherVehiculesDisponibles(ville, categorie, dateDebut, dateFin));
     }
+
+    // TEMPORAIRE (Atelier 10) : à supprimer après les tests
+    @GetMapping("/test-performance")
+    public ResponseEntity<String> testerPerformanceAOP() {
+        long iterations = vehiculeService.testerPerformanceAOP();
+        return ResponseEntity.ok(
+                "Test terminé. Nombre d'itérations : " + iterations
+        );
+    }
 }

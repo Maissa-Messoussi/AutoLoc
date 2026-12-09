@@ -11,4 +11,7 @@ public interface IAgenceService {
     AgenceDTO update(Long id, AgenceDTO dto);
     void deleteById(Long id);
     Optional<AgenceDTO> findByVille(String ville);
+
+    // TEMPORAIRE (Atelier 10) : à supprimer après les tests
+    void testerExceptionAOP();
 }

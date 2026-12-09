@@ -22,4 +22,7 @@ public interface IVehiculeService {
     Page<VehiculeDTO> findByStatut(StatutVehicule statut, Pageable pageable);
     List<VehiculeDTO> rechercherVehiculesDisponibles(String ville, CategorieVehicule categorie,
                                                      LocalDate dateDebut, LocalDate dateFin);
+
+    // TEMPORAIRE (Atelier 10) : à supprimer après les tests
+    long testerPerformanceAOP();
 }
