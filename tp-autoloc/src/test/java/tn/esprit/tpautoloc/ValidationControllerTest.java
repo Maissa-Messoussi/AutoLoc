@@ -54,6 +54,7 @@ class ValidationControllerTest {
                         new PaiementController(mock(IPaiementService.class)),
                         new VehiculeController(mock(IVehiculeService.class)),
                         new ReservationController(mock(IReservationService.class),
+                                mock(IContratService.class),
                                 new ReservationRequestValidator()))
                 .setControllerAdvice(new GlobalExceptionHandler())
                 .build();

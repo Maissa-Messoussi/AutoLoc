@@ -55,12 +55,11 @@ public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
             @Param("dateDebut") LocalDate dateDebut,
             @Param("dateFin") LocalDate dateFin);
 
-    // ===== Exercice 7.2 : véhicules à libérer =====
-    @Query("""
-            SELECT DISTINCT v FROM Vehicule v JOIN v.reservations r
-            WHERE v.statut = tn.esprit.tpautoloc.domain.enums.StatutVehicule.LOUE
-              AND r.statut = tn.esprit.tpautoloc.domain.enums.StatutReservation.CONFIRMEE
-              AND r.dateFin <= :aujourdhui
-            """)
-    List<Vehicule> trouverVehiculesAReleaser(@Param("aujourdhui") LocalDate aujourdhui);
+    // ===== Atelier 9 - 4.2 : véhicules à libérer =====
+    @Query("SELECT DISTINCT v FROM Vehicule v JOIN v.reservations r " +
+            "WHERE r.dateFin < :date AND " +
+            "r.statut = tn.esprit.tpautoloc.domain.enums.StatutReservation.CONFIRMEE")
+    List<Vehicule> trouverVehiculesAReleaser(
+            @Param("date") LocalDate date
+    );
 }
